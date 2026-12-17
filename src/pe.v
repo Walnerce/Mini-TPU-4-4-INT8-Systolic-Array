@@ -7,10 +7,12 @@ module pe(
     input wire signed [7:0] a_in, 
     input wire signed [15:0] p_in,    
     output reg signed [7:0] a_out,
-    output reg signed [15:0] p_out
+    output reg signed [15:0] p_out,
+    output wire signed [7:0] w_out
 );
 
     reg signed [7:0] w_reg;
+    assign w_out = w_reg;
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             w_reg <= 8'b0;
